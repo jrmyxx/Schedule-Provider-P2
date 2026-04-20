@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../providers/schedule_provider.dart';
 
@@ -21,6 +22,12 @@ class _TaskInputScreenState extends State<TaskInputScreen> {
 
   final List<String> _cats = ['Class', 'Org Work', 'Study', 'Rest', 'Other'];
   final List<String> _energies = ['Low', 'Medium', 'High'];
+
+  String _formatTime(TimeOfDay time) {
+    final now = DateTime.now();
+    final dt = DateTime(now.year, now.month, now.day, time.hour, time.minute);
+    return DateFormat('h:mm a').format(dt);
+  }
 
   Future<void> _pickTime(bool isStart) async {
     final picked = await showTimePicker(context: context, initialTime: isStart ? _startTime : _endTime);
@@ -65,9 +72,9 @@ class _TaskInputScreenState extends State<TaskInputScreen> {
               const SizedBox(height: 16),
               Row(
                 children: [
-                  Expanded(child: OutlinedButton.icon(onPressed: () => _pickTime(true), icon: const Icon(Icons.access_time), label: Text("Start: \${_startTime.format(context)}"))),
+                  Expanded(child: OutlinedButton.icon(onPressed: () => _pickTime(true), icon: const Icon(Icons.access_time), label: Text("${_formatTime(_startTime)} Start Time"))),
                   const SizedBox(width: 8),
-                  Expanded(child: OutlinedButton.icon(onPressed: () => _pickTime(false), icon: const Icon(Icons.access_time), label: Text("End: \${_endTime.format(context)}"))),
+                  Expanded(child: OutlinedButton.icon(onPressed: () => _pickTime(false), icon: const Icon(Icons.access_time), label: Text("${_formatTime(_endTime)} End Time"))),
                 ],
               ),
               const SizedBox(height: 16),

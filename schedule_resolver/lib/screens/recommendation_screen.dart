@@ -9,7 +9,6 @@ class RecommendationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final aiService = Provider.of<AiScheduleService>(context);
 
-    // Line 38 FIX: Use currentAnalysis (No underscore)
     final analysis = aiService.currentAnalysis;
 
     return Scaffold(

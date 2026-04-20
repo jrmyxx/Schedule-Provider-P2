@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
-
 class TaskModel {
-
   final String id;
   final String title;
   final String category;
@@ -19,18 +17,20 @@ class TaskModel {
    required this.date, required this.startTime,required this.endTime,
    required this.urgency,required this.importance,required this.estimatedEffortHours,
    required this.energyLevel,
-});
+  });
 
   Map<String, dynamic> toJson() {
-  return {
-    'id': id, 'title' : title,'category': category,
-    'date' : date.toIso8601String().split('T').first,
-    'startTime': '\${startTime.hour}:\${startTime.minutes}',
-    'endTime': '\${endTime.hour}:\${endTime.minutes}',
-    'urgency' : urgency, 'importance' : importance,
-    'estimatedEffortHours' : estimatedEffortHours, 'energyLevel': energyLevel,
-  };
-
+    return {
+      'id': id, 
+      'title' : title,
+      'category': category,
+      'date' : date.toIso8601String().split('T').first,
+      'startTime': '${startTime.hour}:${startTime.minute.toString().padLeft(2, '0')}',
+      'endTime': '${endTime.hour}:${endTime.minute.toString().padLeft(2, '0')}',
+      'urgency' : urgency, 
+      'importance' : importance,
+      'estimatedEffortHours' : estimatedEffortHours, 
+      'energyLevel': energyLevel,
+    };
   }
-
 }
